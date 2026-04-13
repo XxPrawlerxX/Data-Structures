@@ -1,0 +1,40 @@
+ALGORITHM sum_distinct
+VAR
+    A : ARRAY[0..3] OF INTEGER ← [3,1,7,9]
+    B : ARRAY[0..4] OF INTEGER ← [2,4,1,9,3]
+    i, j : INTEGER
+    found : BOOLEAN
+    sum : INTEGER ← 0
+BEGIN
+
+    // Check elements of A not in B
+    FOR i ← 0 TO 3 DO
+        found ← FALSE
+        FOR j ← 0 TO 4 DO
+            IF A[i] = B[j] THEN
+                found ← TRUE
+            END_IF
+        END_FOR
+
+        IF found = FALSE THEN
+            sum ← sum + A[i]
+        END_IF
+    END_FOR
+
+    // Check elements of B not in A
+    FOR i ← 0 TO 4 DO
+        found ← FALSE
+        FOR j ← 0 TO 3 DO
+            IF B[i] = A[j] THEN
+                found ← TRUE
+            END_IF
+        END_FOR
+
+        IF found = FALSE THEN
+            sum ← sum + B[i]
+        END_IF
+    END_FOR
+
+    Write(sum)
+
+END
